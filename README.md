@@ -146,12 +146,12 @@ Both members should follow these:
 
 ## GitHub Workflow
 
-How the 3 members will work. This assumes the repo is already on GitHub (replace `<REPO_URL>` with your repo link).
+How the 3 members will work. This assumes the repo is already on GitHub (replace `https://github.com/Zaibi321/Uni_MarketPlace_Backend` with your repo link).
 
 ### 1. One-Time Setup (everyone)
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/Zaibi321/Uni_MarketPlace_Backend
 cd WEB_PROJECT
 ```
 
@@ -238,7 +238,7 @@ For all members.
 
 1. Clone the repo and enter the backend:
    ```bash
-   git clone <REPO_URL>
+   git clone https://github.com/Zaibi321/Uni_MarketPlace_Backend
    cd WEB_PROJECT/backend
    ```
 2. Install dependencies:
