@@ -61,6 +61,7 @@ class AdminController extends Controller
         ]);
 
         $listing->update($validated);
+        $listing->load('user:id,name');
 
         return response()->json([
             'data' => $listing,

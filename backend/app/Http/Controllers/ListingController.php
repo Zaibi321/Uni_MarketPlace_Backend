@@ -6,7 +6,7 @@ use App\Models\Listing;
 use Illuminate\Http\Request;
 
 class ListingController extends Controller
-{
+{ 
     // Get all listings
     public function index(Request $request)
     {
@@ -18,7 +18,7 @@ class ListingController extends Controller
             'max_price' => 'sometimes|integer|min:0|gte:min_price',
         ]);
 
-        $query = Listing::query();
+        $query = Listing::with('user:id,name');
 
         if ($request->filled('category')) {
             $query->where('category', $request->category);
@@ -47,7 +47,7 @@ class ListingController extends Controller
     // Get single listing
     public function show($id)
     {
-        $listing = Listing::findOrFail($id);
+        $listing = Listing::with('user:id,name')->findOrFail($id);
 
         return response()->json([
             'data' => $listing,
@@ -70,6 +70,7 @@ class ListingController extends Controller
         $validated['user_id'] = $request->user()->id;
 
         $listing = Listing::create($validated);
+        $listing->load('user:id,name');
 
         return response()->json([
             'data' => $listing,
@@ -100,6 +101,7 @@ class ListingController extends Controller
         ]);
 
         $listing->update($validated);
+        $listing->load('user:id,name');
 
         return response()->json([
             'data' => $listing,
