@@ -63,6 +63,7 @@ class ListingController extends Controller
             'category' => 'required|in:Study,Tech,Home,Style',
             'price' => 'required|integer|min:0',
             'condition' => 'required|string|max:255',
+            'phone_number' => 'required|string|max:30',
             'description' => 'nullable|string',
             'image' => 'nullable|string',
         ]);
@@ -95,6 +96,7 @@ class ListingController extends Controller
             'category' => 'sometimes|required|in:Study,Tech,Home,Style',
             'price' => 'sometimes|required|integer|min:0',
             'condition' => 'sometimes|required|string|max:255',
+            'phone_number' => 'sometimes|required|string|max:30',
             'description' => 'nullable|string',
             'image' => 'nullable|string',
             'status' => 'sometimes|required|in:available,sold',

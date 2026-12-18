@@ -1,0 +1,32 @@
+/* Shared theme vocabulary and the additional marketplace surfaces. */
+
+@media (max-width: 1050px) {
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+}
+
+@media (max-width: 760px) {
+}
+
+@media (max-width: 390px) {
+}
+
+@media (prefers-reduced-motion: reduce) {
+}
+
+@media (max-width: 760px) {
+}
+/* ---- Administrator dashboard ---- */
+.admin-stats {
+  margin-bottom: 38px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 880px) {
+}
+
+@media (max-width: 480px) {
+}

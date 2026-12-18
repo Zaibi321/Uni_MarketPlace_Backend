@@ -13,6 +13,7 @@ class Listing extends Model
         'category',
         'price',
         'condition',
+        'phone_number',
         'description',
         'image',
         'status',

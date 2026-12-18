@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+        <meta charset="utf-8" />
+    <script>try{var t=localStorage.getItem('studentExchange.theme.v1');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script><meta name="csrf-token" content="{{ csrf_token() }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f4" /><meta name="description" content="Log in to your Student Exchange account." />
+    <title>Log in — Student Exchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    @vite(['resources/css/app.css', 'resources/js/entries/auth.js'])
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to log in</a>
+    <header class="site-header"><div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Student Exchange home"><span class="wordmark-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 2.75 25.25 14 14 25.25 2.75 14 14 2.75Z"/><path d="M9.2 14h9.6M14 9.2v9.6"/></svg></span><span>student<br /><b>exchange</b></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link" href="/browse">Browse</a><a class="nav-link" href="/favorites">Favorites</a><a class="nav-link" href="/my-listings">My listings</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Theme</span></button></nav>
+      <a class="button button-dark header-sell" href="/sell">Sell an item</a><button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" data-menu-toggle><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div><nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" data-mobile-nav hidden><a href="/browse">Browse listings</a><a href="/favorites">Favorites</a><a href="/my-listings">My listings</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Theme</span></button><a class="mobile-sell" href="/sell">Sell an item ↗</a></nav></header>
+    <main id="main" class="route-main" data-page="login"><div class="route-wrap account-form-route"><div class="account-form-intro"><h1>Welcome back.</h1><p>Log in to pick up where you left off.</p></div><div class="admin-login-callout"><p class="admin-login-label" data-login-mode-label>Administrator access</p><button class="button button-light admin-login-button" type="button" data-login-mode-toggle>Admin login <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><form class="account-form" data-login-form novalidate><label class="field-label" for="login-email">Email address</label><input class="form-control" id="login-email" name="email" type="email" autocomplete="email" required aria-describedby="login-disclosure" placeholder="you@example.com" /><label class="field-label" for="login-password">Password</label><input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" required /><p class="form-message" data-auth-error role="alert" tabindex="-1" hidden></p><button class="button button-dark" type="submit">Log in <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><p class="account-switch" data-normal-only>New here? <a href="/signup">Create an account</a></p><p class="account-switch admin-login-link-row" data-normal-only>Administrator? <a href="#" data-admin-login-link>Use admin login</a></p><p class="account-disclosure" id="login-disclosure">Accounts are handled by this Laravel app. Your session is stored securely in this browser; no email verification is used.</p></form></div></main>
+    <footer class="site-footer"><a class="footer-wordmark" href="/">student exchange<span aria-hidden="true">↗</span></a><p>Student Exchange account portal.</p><a href="#main" class="back-top">Back to top ↑</a></footer><div class="toast" role="status" aria-live="polite" data-toast></div>
+  </body>
+</html>
