@@ -133,7 +133,7 @@
   }
 
   async function init() {
-    if (!window.Api?.getToken()) return;
+    if (!window.Api?.getStoredUser()) { renderForbidden(); return; }
     renderLoading();
     let me = null;
     try { me = await window.Api.me(); } catch (error) { renderError(error.message); return; }
