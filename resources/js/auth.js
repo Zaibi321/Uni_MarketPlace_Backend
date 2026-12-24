@@ -219,20 +219,8 @@
       link.href = user ? pageUrl('my-account.html') : pageUrl('login.html');
       link.textContent = user ? user.name.split(' ')[0] : 'Log in';
 
-      let adminLink = nav.querySelector('[data-admin-link]');
-      if (user && user.role === 'admin') {
-        if (!adminLink) {
-          adminLink = document.createElement('a');
-          adminLink.dataset.adminLink = '';
-          adminLink.className = nav.classList.contains('mobile-nav') ? 'nav-link mobile-account-link' : 'nav-link';
-          adminLink.textContent = 'Admin';
-          adminLink.href = pageUrl('admin.html');
-          link.after(adminLink);
-        }
-        adminLink.hidden = false;
-      } else if (adminLink) {
-        adminLink.remove();
-      }
+      // Keep only the profile/account link in the nav (avoids duplicate admin options).
+      nav.querySelector('[data-admin-link]')?.remove();
     });
     document.querySelectorAll('[data-saved-count]').forEach((node) => { node.textContent = String(getFavorites().length); });
   }
@@ -356,9 +344,30 @@
         signup.elements.otp?.focus();
       };
 
+      const handleVerifyOtp = async () => {
+        clearError();
+        const email = signup.dataset.pendingEmail;
+        const otp = signup.elements.otp.value.trim();
+        if (!email) { showFormError(signup, 'Start registration again to receive a new verification code.'); return; }
+        if (!/^\d{4}$/.test(otp)) { showFormError(signup, 'Enter the 4-digit code from your email.'); signup.elements.otp.focus(); return; }
+        setFormBusy(signup, true, 'Verifying…', otpButton);
+        const result = await verifyRegistrationOtp({ email, otp });
+        if (!result.ok) {
+          setFormBusy(signup, false, '', otpButton);
+          showFormError(signup, result.message);
+          return;
+        }
+        finishSignIn();
+      };
+
       signup.addEventListener('submit', async (event) => {
         event.preventDefault();
         clearError();
+        // If OTP step is already shown, Enter should verify (not re-send a new code).
+        if (signup.dataset.pendingEmail && otpStep && !otpStep.hidden) {
+          await handleVerifyOtp();
+          return;
+        }
         const name = signup.elements.name.value.trim();
         const email = signup.elements.email.value.trim();
         const password = signup.elements.password.value;
@@ -379,21 +388,7 @@
         showOtpStep(result.email, result.message);
       });
 
-      otpButton?.addEventListener('click', async () => {
-        clearError();
-        const email = signup.dataset.pendingEmail;
-        const otp = signup.elements.otp.value.trim();
-        if (!email) { showFormError(signup, 'Start registration again to receive a new verification code.'); return; }
-        if (!/^\d{4}$/.test(otp)) { showFormError(signup, 'Enter the 4-digit code from your email.'); signup.elements.otp.focus(); return; }
-        setFormBusy(signup, true, 'Verifying…', otpButton);
-        const result = await verifyRegistrationOtp({ email, otp });
-        if (!result.ok) {
-          setFormBusy(signup, false, '', otpButton);
-          showFormError(signup, result.message);
-          return;
-        }
-        finishSignIn();
-      });
+      otpButton?.addEventListener('click', handleVerifyOtp);
 
       resendButton?.addEventListener('click', async () => {
         clearError();
@@ -540,7 +535,46 @@
     const user = currentUser();
     if (!user) { setIntent('profile', pageUrl('my-account.html')); location.href = pageUrl('login.html'); return; }
     const main = document.querySelector('[data-page="my-account"]');
-    main.innerHTML = `<div class="route-wrap account-route"><div class="route-heading"><div><h1>Your account.</h1><p>Profile details for your marketplace account.</p></div></div><section class="account-profile"><div class="profile-mark" aria-hidden="true">${user.name.trim().charAt(0).toUpperCase()}</div><div class="profile-copy"><h2>${user.name.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])}</h2><p>${user.email}</p></div></section><p class="account-disclosure">Your account is managed by this marketplace. Your session stays active in this browser.</p><div class="account-links"><a class="text-link" href="/my-listings">Manage my listings ↗</a><a class="text-link" href="/favorites">View my favorites ↗</a>${user.role === 'admin' ? '<a class="text-link" href="/admin">Open the admin dashboard ↗</a>' : ''}</div><button class="button button-dark" type="button" data-logout>Log out</button></div>`;
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const initial = esc((user.name || 'U').trim().charAt(0).toUpperCase());
+    const roleLabel = user.role === 'admin' ? 'Administrator' : 'Student member';
+    main.innerHTML = `<div class="route-wrap account-route">
+      <div class="profile-hero">
+        <div class="profile-hero-banner" aria-hidden="true"></div>
+        <div class="profile-hero-body">
+          <div class="profile-mark profile-mark-lg" aria-hidden="true">${initial}</div>
+          <div class="profile-copy">
+            <p class="profile-role-badge${user.role === 'admin' ? ' is-admin' : ''}">${roleLabel}</p>
+            <h1>${esc(user.name)}</h1>
+            <p class="profile-email">${esc(user.email)}</p>
+          </div>
+        </div>
+      </div>
+      <div class="profile-cards">
+        <div class="profile-card">
+          <span class="profile-card-label">Account type</span>
+          <strong>${roleLabel}</strong>
+          <p>${user.role === 'admin' ? 'You can manage users and listings from the admin dashboard.' : 'You can post listings, save favorites, and contact sellers.'}</p>
+        </div>
+        <div class="profile-card">
+          <span class="profile-card-label">Session</span>
+          <strong>Active on this browser</strong>
+          <p>Your account is managed securely by this marketplace.</p>
+        </div>
+      </div>
+      <div class="profile-actions-panel">
+        <h2 class="profile-section-title">Quick actions</h2>
+        <div class="account-links">
+          ${user.role === 'admin' ? '<a class="button button-dark account-action-btn" href="/admin">Admin dashboard <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>' : ''}
+          <a class="button button-light account-action-btn" href="/my-listings">My listings <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="button button-light account-action-btn" href="/favorites">My favorites <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="button button-light account-action-btn" href="/sell">Post an item <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="profile-logout-row">
+        <button class="button button-light account-logout-btn" type="button" data-logout>Log out</button>
+      </div>
+    </div>`;
     document.querySelector('[data-logout]')?.addEventListener('click', signOut);
   }
 })();

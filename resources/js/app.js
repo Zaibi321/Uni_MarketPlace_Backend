@@ -165,22 +165,40 @@ function openItem(id) {
   const title = escapeHtml(item.title);
   const credit = escapeHtml(item.credit || 'https://unsplash.com/');
   const owner = window.DemoAuth?.isOwner(item);
+  const loggedIn = Boolean(window.DemoAuth?.currentUser());
   const creditHtml = String(item.image || '').startsWith('data:')
     ? `<span class="listing-credit">${owner ? 'Your photo' : 'Seller photo'}</span>`
     : `<a class="listing-credit" href="${credit}" target="_blank" rel="noreferrer">Photo ↗</a>`;
   const seller = owner ? 'You' : (item.seller || 'Student seller');
   const sellerInitial = escapeHtml(seller.trim().charAt(0).toUpperCase() || 'S');
   const phone = item.phone_number ? String(item.phone_number) : '';
-  const phoneHref = phone.replace(/[^0-9+\s()-]/g, '');
+  const phoneBlock = phone
+    ? (loggedIn
+      ? `<p class="seller-phone"><span>Seller phone</span><strong data-phone-value hidden>${escapeHtml(phone)}</strong><span data-phone-placeholder>Hidden — click “Call seller” to show</span></p>`
+      : `<p class="seller-phone"><span>Seller phone</span><a class="text-link" href="/login?return=${encodeURIComponent(`/product?id=${item.id}`)}">Login To See Phone No</a></p>`)
+    : '';
+  const callAction = (!owner && !item.sold && phone)
+    ? (loggedIn
+      ? `<button class="button button-dark" type="button" data-show-phone>Call seller <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h3l2 5-2.2 1.6a13 13 0 0 0 6.6 6.6L17 13l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 4 4a2 2 0 0 1 2-2Z"/></svg></button>`
+      : `<a class="button button-dark" href="/login?return=${encodeURIComponent(`/product?id=${item.id}`)}">Login To See Phone No <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>`)
+    : `<button class="button button-dark" type="button" disabled>${owner ? 'Your listing' : item.sold ? 'Marked as sold' : 'Phone not available'}</button>`;
   itemDetail.innerHTML = `<button class="dialog-close" type="button" aria-label="Close item details" data-close-dialog><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
     <div class="detail-image"><img src="${image}" alt="${escapeHtml(item.alt || `Photo for ${item.title}`)}" />${creditHtml}</div>
     <div class="detail-copy"><div class="detail-title-row"><div><h2 id="item-dialog-title">${title}</h2><p class="detail-category">${escapeHtml(categoryName)} <span>·</span> ${owner ? 'Your listing' : 'Marketplace listing'}</p></div><strong>${formatPrice(item.price)}</strong></div>
     <p class="detail-condition">${escapeHtml(item.condition)} <span>·</span> ${escapeHtml(item.posted || 'Just added')}</p>
     <p class="detail-description">${escapeHtml(item.description || 'No description added yet.')}</p>
     <div class="seller-note"><span class="seller-avatar" aria-hidden="true">${sellerInitial}</span><span><b>${escapeHtml(seller)}</b><small>${owner ? 'Your account listing' : 'Marketplace member'}</small></span></div>
-    ${phone ? `<p class="seller-phone"><span>Seller phone</span><a href="tel:${escapeHtml(phoneHref)}">${escapeHtml(phone)}</a></p>` : ''}
-    <div class="detail-actions">${!owner && !item.sold && phone ? `<a class="button button-dark" href="tel:${escapeHtml(phoneHref)}">Call seller <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h3l2 5-2.2 1.6a13 13 0 0 0 6.6 6.6L17 13l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 4 4a2 2 0 0 1 2-2Z"/></svg></a>` : `<button class="button button-dark" type="button" disabled>${owner ? 'Your listing' : item.sold ? 'Marked as sold' : 'Phone not available'}</button>`}<button class="detail-save${savedIds.has(item.id) ? ' is-saved' : ''}" type="button" data-save-item="${escapeHtml(item.id)}" aria-pressed="${savedIds.has(item.id)}">${iconHeart()} ${savedIds.has(item.id) ? 'Saved' : 'Save listing'}</button></div>
-    <p class="demo-footnote">Use the seller's phone number to arrange the handover.</p></div>`;
+    ${phoneBlock}
+    <div class="detail-actions">${callAction}<button class="detail-save${savedIds.has(item.id) ? ' is-saved' : ''}" type="button" data-save-item="${escapeHtml(item.id)}" aria-pressed="${savedIds.has(item.id)}">${iconHeart()} ${savedIds.has(item.id) ? 'Saved' : 'Save listing'}</button></div>
+    <p class="demo-footnote">${loggedIn ? "Use the seller's phone number to arrange the handover." : 'Log in to see the seller phone number and arrange the handover.'}</p></div>`;
+  itemDetail.querySelector('[data-show-phone]')?.addEventListener('click', (event) => {
+    const value = itemDetail.querySelector('[data-phone-value]');
+    const hint = itemDetail.querySelector('[data-phone-placeholder]');
+    if (value) value.hidden = false;
+    if (hint) hint.hidden = true;
+    event.currentTarget.textContent = phone;
+    event.currentTarget.disabled = true;
+  });
   if (!itemDialog.open) itemDialog.showModal();
 }
 window.openMarketplaceItem = openItem;

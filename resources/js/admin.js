@@ -55,7 +55,7 @@
       <div class="admin-main"><b>${esc(user.name)}${isSelf ? ' <em>(you)</em>' : ''}</b><span>${esc(user.email)}</span></div>
       <span class="admin-role${user.role === 'admin' ? ' is-admin' : ''}">${esc(user.role || 'user')}</span>
       <span class="admin-date">${esc(dateLabel(user.created_at))}</span>
-      <div class="admin-actions">${isSelf ? '<span class="admin-note">Current account</span>' : `<button class="text-link delete-link" type="button" data-delete-user="${esc(user.id)}" data-label="${esc(user.name)}">Delete user</button>`}</div>
+      <div class="admin-actions">${isSelf ? '<span class="admin-note">Current account</span>' : `<button class="admin-btn admin-btn-danger" type="button" data-delete-user="${esc(user.id)}" data-label="${esc(user.name)}">Delete user</button>`}</div>
     </div>`;
   }
 
@@ -65,7 +65,7 @@
       <div class="admin-main"><a href="/product?id=${encodeURIComponent(item.id)}">${esc(item.title)}</a><span>${esc(categories[item.category] || item.category)}${item.seller ? ` · ${esc(item.seller)}` : ''}</span></div>
       <span class="admin-price">${money(item.price)}</span>
       <span class="status-pill${item.sold ? ' is-sold' : ''}">${item.sold ? 'Sold' : 'Available'}</span>
-      <div class="admin-actions"><button class="text-link" type="button" data-edit-listing="${esc(item.id)}">Edit</button><button class="text-link" type="button" data-toggle-listing="${esc(item.id)}">${item.sold ? 'Mark available' : 'Mark sold'}</button><button class="text-link delete-link" type="button" data-delete-listing="${esc(item.id)}" data-label="${esc(item.title)}">Delete</button></div>
+      <div class="admin-actions"><button class="admin-btn" type="button" data-edit-listing="${esc(item.id)}">Edit</button><button class="admin-btn" type="button" data-toggle-listing="${esc(item.id)}">${item.sold ? 'Mark available' : 'Mark sold'}</button><button class="admin-btn admin-btn-danger" type="button" data-delete-listing="${esc(item.id)}" data-label="${esc(item.title)}">Delete</button></div>
     </div>`;
   }
 

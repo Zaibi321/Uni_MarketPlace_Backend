@@ -200,7 +200,7 @@ body {
 .route-heading p {
   margin: 7px 0 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .demo-badge {
@@ -208,7 +208,7 @@ body {
   padding: 8px 10px;
   color: var(--text-muted);
   border: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -242,7 +242,7 @@ body {
   outline: 0;
   color: var(--text);
   background: transparent;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .route-search input::placeholder {
@@ -277,7 +277,7 @@ body {
   align-items: center;
   gap: 9px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .filter-controls select,
@@ -289,7 +289,7 @@ body {
   border-radius: 3px;
   color: var(--text);
   background-color: var(--surface);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .route-results-line {
@@ -307,7 +307,7 @@ body {
 .route-count {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -362,7 +362,7 @@ body {
   max-width: 40ch;
   margin: 0 auto 19px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .route-empty .button {
@@ -385,7 +385,7 @@ body {
   display: inline-flex;
   align-items: center;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }

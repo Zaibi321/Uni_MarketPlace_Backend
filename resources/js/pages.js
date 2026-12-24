@@ -126,12 +126,29 @@
       return;
     }
     const owner = isOwner(item);
+    const loggedIn = Boolean(currentUser());
     const savedItem = saved.has(item.id);
     const seller = owner ? 'You' : (item.seller || 'Student seller');
     const phone = item.phone_number ? String(item.phone_number) : '';
-    const phoneHref = phone.replace(/[^0-9+\s()-]/g, '');
-    root.innerHTML = `<div class="route-wrap detail-route"><a class="back-link" href="/browse">← Back to browse</a><div class="product-layout"><div class="product-media"><img src="${imageFor(item)}" alt="${esc(item.alt || `Photo for ${item.title}`)}" loading="lazy" decoding="async" />${creditMarkup(item, true)}</div><section class="product-copy" aria-labelledby="product-title"><p class="listing-category">${esc(categories[item.category] || item.category)}</p><h1 id="product-title">${esc(item.title)}</h1><p class="product-price">${money(item.price)}</p><p class="product-condition"><span>${esc(item.condition || 'Good condition')}</span><span>${esc(item.posted || 'Recently added')}</span></p><div class="product-description"><h2>About this find</h2><p>${esc(item.description || 'No description was added for this listing.')}</p></div><div class="seller-panel"><span class="seller-avatar" aria-hidden="true">${owner ? 'Y' : esc(seller.charAt(0).toUpperCase())}</span><span><b>${esc(seller)}</b><small>${owner ? 'Your account listing' : 'Marketplace member'}</small></span></div>${phone ? `<p class="seller-phone"><span>Seller phone</span><a href="tel:${esc(phoneHref)}">${esc(phone)}</a></p>` : ''}<div class="product-actions">${!owner && !item.sold && phone ? `<a class="button button-dark" href="tel:${esc(phoneHref)}">Call seller<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h3l2 5-2.2 1.6a13 13 0 0 0 6.6 6.6L17 13l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 4 4a2 2 0 0 1 2-2Z"/></svg></a>` : `<button class="button button-dark" type="button" disabled>${item.sold ? 'Marked as sold' : owner ? 'Your listing' : 'Phone not available'}</button>`}<button class="detail-save${savedItem ? ' is-saved' : ''}" type="button" data-product-save="${esc(item.id)}" aria-pressed="${savedItem}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg>${savedItem ? 'Saved' : 'Save listing'}</button></div><p class="demo-footnote">Use the seller's phone number to arrange the handover.</p>${owner ? `<p class="demo-footnote"><a class="text-link" href="/sell?id=${encodeURIComponent(item.id)}">Edit this listing</a></p>` : ''}</section></div></div>`;
-    root.querySelector('[data-contact]')?.addEventListener('click', () => notify('Seller contact is simulated in this demo. No message was sent.'));
+    const phoneBlock = phone
+      ? (loggedIn
+        ? `<p class="seller-phone"><span>Seller phone</span><strong data-phone-value hidden>${esc(phone)}</strong><span data-phone-placeholder>Hidden — click “Call seller” to show</span></p>`
+        : `<p class="seller-phone"><span>Seller phone</span><a class="text-link" href="/login?return=${encodeURIComponent(`/product?id=${item.id}`)}">Login To See Phone No</a></p>`)
+      : '';
+    const callAction = (!owner && !item.sold && phone)
+      ? (loggedIn
+        ? `<button class="button button-dark" type="button" data-show-phone>Call seller<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h3l2 5-2.2 1.6a13 13 0 0 0 6.6 6.6L17 13l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 4 4a2 2 0 0 1 2-2Z"/></svg></button>`
+        : `<a class="button button-dark" href="/login?return=${encodeURIComponent(`/product?id=${item.id}`)}">Login To See Phone No<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>`)
+      : `<button class="button button-dark" type="button" disabled>${item.sold ? 'Marked as sold' : owner ? 'Your listing' : 'Phone not available'}</button>`;
+    root.innerHTML = `<div class="route-wrap detail-route"><a class="back-link" href="/browse">← Back to browse</a><div class="product-layout"><div class="product-media"><img src="${imageFor(item)}" alt="${esc(item.alt || `Photo for ${item.title}`)}" loading="lazy" decoding="async" />${creditMarkup(item, true)}</div><section class="product-copy" aria-labelledby="product-title"><p class="listing-category">${esc(categories[item.category] || item.category)}</p><h1 id="product-title">${esc(item.title)}</h1><p class="product-price">${money(item.price)}</p><p class="product-condition"><span>${esc(item.condition || 'Good condition')}</span><span>${esc(item.posted || 'Recently added')}</span></p><div class="product-description"><h2>About this find</h2><p>${esc(item.description || 'No description was added for this listing.')}</p></div><div class="seller-panel"><span class="seller-avatar" aria-hidden="true">${owner ? 'Y' : esc(seller.charAt(0).toUpperCase())}</span><span><b>${esc(seller)}</b><small>${owner ? 'Your account listing' : 'Marketplace member'}</small></span></div>${phoneBlock}<div class="product-actions">${callAction}<button class="detail-save${savedItem ? ' is-saved' : ''}" type="button" data-product-save="${esc(item.id)}" aria-pressed="${savedItem}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg>${savedItem ? 'Saved' : 'Save listing'}</button></div><p class="demo-footnote">${loggedIn ? "Use the seller's phone number to arrange the handover." : 'Log in to see the seller phone number and arrange the handover.'}</p>${owner ? `<p class="demo-footnote"><a class="text-link" href="/sell?id=${encodeURIComponent(item.id)}">Edit this listing</a></p>` : ''}</section></div></div>`;
+    root.querySelector('[data-show-phone]')?.addEventListener('click', (event) => {
+      const value = root.querySelector('[data-phone-value]');
+      const hint = root.querySelector('[data-phone-placeholder]');
+      if (value) value.hidden = false;
+      if (hint) hint.hidden = true;
+      event.currentTarget.textContent = phone;
+      event.currentTarget.disabled = true;
+    });
     root.querySelector('[data-product-save]')?.addEventListener('click', (event) => {
       const active = syncSaved(item.id);
       const button = event.currentTarget;

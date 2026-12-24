@@ -21,14 +21,14 @@
   margin: 17px 0 7px;
   display: block;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .field-label>span {
   margin-left: 5px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -85,13 +85,13 @@
 }
 
 .upload-copy b {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .upload-copy small {
   margin-top: 3px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .upload-preview {
@@ -129,7 +129,7 @@
 .field-hint {
   margin: 7px 0 12px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .form-control {
@@ -173,7 +173,7 @@ textarea.form-control {
   left: 12px;
   z-index: 1;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
   transform: translateY(-50%);
 }
 
@@ -187,7 +187,7 @@ textarea.form-control {
   border: 1px solid var(--accent);
   color: var(--danger-text);
   background: var(--danger-bg);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -233,7 +233,7 @@ textarea.form-control {
 .form-aside p,
 .form-aside li {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -295,7 +295,7 @@ textarea.form-control {
 .management-main>p:last-child {
   margin: 6px 0 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -308,7 +308,7 @@ textarea.form-control {
   padding: 6px 8px;
   color: var(--success-text);
   background: var(--success-bg);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -326,7 +326,7 @@ textarea.form-control {
 .management-actions .text-link {
   min-height: 40px;
   color: var(--text);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .management-actions .delete-link {
@@ -336,7 +336,7 @@ textarea.form-control {
 .management-note {
   margin: 15px 0 0;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .confirm-dialog {
@@ -359,7 +359,7 @@ textarea.form-control {
 
 .confirm-dialog p {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .confirm-actions {
@@ -760,15 +760,15 @@ html[data-theme="dark"] .button-danger {
   }
 
   .management-main .listing-category {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .management-title {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .management-main>p:last-child {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .management-actions {
@@ -783,7 +783,7 @@ html[data-theme="dark"] .button-danger {
 
   .status-pill {
     align-self: start;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .confirm-dialog {

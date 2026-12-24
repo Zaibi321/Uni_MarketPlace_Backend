@@ -26,7 +26,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 14px/1.55 var(--font-ui);
+  font: 400 15px/1.6 var(--font-ui);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -136,7 +136,7 @@ a {
   align-items: center;
   gap: 10px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.05;
   text-decoration: none;
@@ -184,7 +184,7 @@ a {
   border: 0;
   color: #505959;
   background: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
@@ -214,7 +214,7 @@ a {
   border-radius: 50%;
   color: var(--ink);
   background: #e6e1d6;
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -227,7 +227,7 @@ a {
   gap: 17px;
   border: 0;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   cursor: pointer;
   transition: background-color .2s ease, color .2s ease, transform .2s var(--ease);
@@ -278,7 +278,7 @@ a {
   gap: 9px;
   margin: 0 0 17px;
   color: #4d585b;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: .01em;
 }
@@ -319,7 +319,7 @@ h1 em,
   max-width: 39ch;
   margin: 0 0 21px;
   color: #515c5f;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -352,7 +352,7 @@ h1 em,
   outline: none;
   color: var(--ink);
   background: transparent;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .search-form input::placeholder {
@@ -374,7 +374,7 @@ h1 em,
   border-radius: 3px;
   color: var(--white);
   background: var(--red);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -391,7 +391,7 @@ h1 em,
 .search-hint {
   margin: 7px 0 0 3px;
   color: #697174;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .featured-find {
@@ -452,7 +452,7 @@ h1 em,
   padding: 8px 9px;
   color: var(--white);
   background: var(--red);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -467,7 +467,7 @@ h1 em,
   display: inline-flex;
   align-items: center;
   color: var(--white);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .08em;
   text-decoration: none;
@@ -493,7 +493,7 @@ h1 em,
   gap: 7px;
   margin-bottom: 4px;
   color: #596264;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .02em;
 }
@@ -507,7 +507,7 @@ h1 em,
 
 .featured-caption h2 {
   margin: 0 0 2px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   letter-spacing: -.025em;
 }
@@ -515,7 +515,7 @@ h1 em,
 .featured-caption p {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .featured-caption p span {
@@ -537,7 +537,7 @@ h1 em,
   right: -38px;
   color: var(--red);
   font-family: var(--font-editorial);
-  font-size: 12px;
+  font-size: 13px;
   line-height: .98;
   transform: rotate(5deg);
 }
@@ -552,7 +552,7 @@ h1 em,
   padding: 10px 0;
   border-top: 1px solid var(--rule);
   color: #677072;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: .02em;
 }
@@ -586,7 +586,7 @@ h1 em,
 .browse-context {
   margin: 5px 0 0;
   color: #657072;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .browse-tools {
@@ -605,7 +605,7 @@ h1 em,
   border-radius: 0;
   color: #4e595b;
   background-color: transparent;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -618,7 +618,7 @@ h1 em,
   border: 0;
   color: var(--ink);
   background: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
@@ -651,7 +651,7 @@ h1 em,
   border-radius: 2px;
   color: #566062;
   background: transparent;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   transition: color .15s ease, background-color .15s ease, border-color .15s ease;
@@ -671,14 +671,14 @@ h1 em,
 .category-chip span {
   margin-left: 4px;
   color: #d6d9d6;
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
 .listing-count {
   margin-left: auto;
   color: #677072;
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -688,12 +688,12 @@ h1 em,
   align-items: center;
   margin: 11px 0 15px;
   color: #697174;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .demo-note span {
   color: var(--red);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .listing-grid {
@@ -743,7 +743,7 @@ h1 em,
   padding: 8px;
   color: var(--ink);
   background: var(--paper);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
 }
 
@@ -798,7 +798,7 @@ h1 em,
   grid-column: 1 / -1;
   margin: 0;
   color: #657072;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   letter-spacing: .085em;
   text-transform: uppercase;
@@ -808,7 +808,7 @@ h1 em,
   max-width: 30ch;
   margin: 0;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   line-height: 1.4;
   letter-spacing: -.02em;
@@ -818,7 +818,7 @@ h1 em,
 .listing-price {
   margin: 0;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -828,7 +828,7 @@ h1 em,
   grid-column: 1 / -1;
   margin: 0;
   color: #687174;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .listing-meta span+span::before {
@@ -848,7 +848,7 @@ h1 em,
   align-items: center;
   color: var(--ink);
   background: rgb(255 254 250 / 90%);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -887,7 +887,7 @@ h1 em,
 .empty-state p {
   margin-bottom: 13px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .mobile-see-all {
@@ -930,7 +930,7 @@ h1 em,
   max-width: 44ch;
   margin-bottom: 18px;
   color: #4f5a5d;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -956,7 +956,7 @@ h1 em,
   border: 1px solid var(--red);
   border-radius: 50%;
   color: var(--red);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.35;
   letter-spacing: .08em;
@@ -966,7 +966,7 @@ h1 em,
 .pass-stamp span:nth-child(2) {
   color: var(--red);
   font-family: var(--font-editorial);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: .05em;
 }
@@ -979,7 +979,7 @@ h1 em,
   justify-content: space-between;
   gap: 10px;
   color: #687174;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .045em;
 }
@@ -999,7 +999,7 @@ h1 em,
   display: inline-flex;
   align-items: center;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 850;
   letter-spacing: -.04em;
   text-decoration: none;
@@ -1013,7 +1013,7 @@ h1 em,
 .site-footer p {
   margin: 0;
   color: #687174;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .back-top {
@@ -1021,7 +1021,7 @@ h1 em,
   display: inline-flex;
   align-items: center;
   color: #4e595b;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -1078,14 +1078,14 @@ h1 em,
   max-width: 42ch;
   margin-bottom: 22px;
   color: #596365;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 .sell-form label {
   display: block;
   margin: 13px 0 6px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -1098,7 +1098,7 @@ h1 em,
   border-radius: 3px;
   color: var(--ink);
   background: var(--white);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .sell-form input::placeholder {
@@ -1114,7 +1114,7 @@ h1 em,
 .form-error {
   margin: 12px 0 0;
   color: #a52e20;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -1131,7 +1131,7 @@ h1 em,
 .demo-footnote {
   margin: 10px 0 0;
   color: #687174;
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -1147,7 +1147,7 @@ h1 em,
   color: var(--white);
   background: var(--ink);
   box-shadow: 0 10px 35px rgb(14 25 32 / 18%);
-  font-size: 12px;
+  font-size: 13px;
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -1221,14 +1221,14 @@ h1 em,
 .detail-title-row strong {
   flex: 0 0 auto;
   padding-top: 3px;
-  font-size: 13px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .detail-category,
 .detail-condition {
   color: #657072;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .detail-category {
@@ -1248,7 +1248,7 @@ h1 em,
 .detail-description {
   margin: 0;
   color: #4f5a5d;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -1280,13 +1280,13 @@ h1 em,
 }
 
 .seller-note b {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .seller-note small {
   margin-top: 2px;
   color: #677174;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .seller-phone {
@@ -1294,7 +1294,7 @@ h1 em,
   display: flex;
   flex-wrap: wrap;
   gap: 6px 10px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .seller-phone span {
@@ -1332,7 +1332,7 @@ h1 em,
   border-radius: 3px;
   color: var(--ink);
   background: transparent;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   cursor: pointer;
 }
@@ -1433,7 +1433,7 @@ h1 em,
     margin-right: 11px;
     padding: 0 12px;
     gap: 7px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .mobile-menu {
@@ -1475,7 +1475,7 @@ h1 em,
     border-bottom: 1px solid var(--rule);
     color: var(--ink);
     background: transparent;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     text-align: left;
     text-decoration: none;
@@ -1501,7 +1501,7 @@ h1 em,
 
   .community-note {
     margin-bottom: 12px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   h1 {
@@ -1513,7 +1513,7 @@ h1 em,
   .intro-description {
     max-width: 38ch;
     margin-bottom: 17px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .search-form {
@@ -1522,13 +1522,13 @@ h1 em,
   }
 
   .search-form input {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .search-submit {
     height: 44px;
     padding: 0 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .featured-image {
@@ -1542,25 +1542,25 @@ h1 em,
 
   .featured-caption h2 {
     max-width: 27ch;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .featured-caption .price {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .caption-kicker {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .margin-note {
     top: 0;
     right: 0;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .intro-rule {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .browse-section {
@@ -1591,7 +1591,7 @@ h1 em,
     width: 100%;
     max-width: none;
     padding-left: 5px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .desktop-see-all {
@@ -1614,7 +1614,7 @@ h1 em,
     flex: 0 0 auto;
     min-height: 44px;
     padding: 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .listing-count {
@@ -1623,7 +1623,7 @@ h1 em,
 
   .demo-note {
     margin: 9px 0 12px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .listing-grid {
@@ -1641,19 +1641,19 @@ h1 em,
   }
 
   .listing-category {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .listing-title {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .listing-price {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .listing-meta {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .save-button {
@@ -1671,7 +1671,7 @@ h1 em,
   .listing-condition {
     bottom: 7px;
     left: 7px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .mobile-see-all {
@@ -1697,7 +1697,7 @@ h1 em,
 
   .pass-copy>p:not(.section-note) {
     max-width: 38ch;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .pass-stamp {
@@ -1706,19 +1706,19 @@ h1 em,
     right: 22px;
     width: 78px;
     height: 78px;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: .12em;
   }
 
   .pass-stamp span:nth-child(2) {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .small-print {
     width: calc(100% - 36px);
     padding-bottom: 13px;
     flex-wrap: wrap;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .small-print span:last-child {
@@ -1785,12 +1785,12 @@ h1 em,
   .sort-select,
   .price-select {
     padding-right: 16px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .category-chip {
     padding: 0 6px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .listing-grid {
@@ -1798,11 +1798,11 @@ h1 em,
   }
 
   .listing-title {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .listing-price {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .form-row {

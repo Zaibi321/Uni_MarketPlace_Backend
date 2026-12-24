@@ -21,7 +21,7 @@
 .admin-login-label {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -30,7 +30,7 @@
   flex: 0 0 auto;
   min-height: 40px;
   padding: 10px 16px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .admin-login-link-row {
@@ -69,7 +69,7 @@
 .account-form .form-control {
   min-height: 50px;
   margin-bottom: 16px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .account-form .button-dark {
@@ -80,7 +80,7 @@
 .account-form .account-switch {
   margin: 16px 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -100,7 +100,7 @@
   border: 1px solid var(--line);
   color: var(--text-muted);
   background: var(--raised);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -168,7 +168,7 @@
 .profile-copy p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .account-route .account-disclosure {
@@ -183,6 +183,14 @@
 }
 
 .account-route>.button {
+  min-width: 150px;
+}
+
+.account-links .account-action-btn {
+  text-decoration: none;
+}
+
+.account-logout-btn {
   min-width: 150px;
 }
 
@@ -222,7 +230,7 @@
   max-width: 43ch;
   margin-bottom: 20px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .prompt-actions {
@@ -255,6 +263,113 @@ html[data-theme="dark"] .account-disclosure {
   background: var(--raised);
 }
 
+/* ---- Profile page (user + admin) ---- */
+.profile-hero {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.profile-hero-banner {
+  height: 120px;
+  background: linear-gradient(120deg, #1f3a32 0%, #3f6a58 45%, #a8c2b2 100%);
+}
+html[data-theme="dark"] .profile-hero-banner {
+  background: linear-gradient(120deg, #162a24 0%, #2f5a4a 45%, #5f8f7a 100%);
+}
+.profile-hero-body {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  padding: 0 28px 26px;
+  margin-top: -36px;
+}
+.profile-mark-lg {
+  width: 84px;
+  height: 84px;
+  font-size: 36px;
+  border: 4px solid var(--surface);
+  box-shadow: 0 6px 18px rgb(24 34 41 / 12%);
+  flex: 0 0 auto;
+}
+.profile-role-badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+.profile-role-badge.is-admin {
+  color: var(--success-text);
+  background: var(--success-bg);
+  border-color: transparent;
+}
+.profile-copy h1 {
+  margin: 0 0 4px;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.profile-email {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.profile-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.profile-card {
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.profile-card-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.profile-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: var(--text);
+}
+.profile-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.profile-actions-panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-bottom: 20px;
+}
+.profile-section-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  letter-spacing: -.01em;
+}
+.profile-logout-row {
+  padding-top: 4px;
+}
+.account-action-btn {
+  text-decoration: none;
+}
+
 @media (max-width: 760px) {
   .account-form-route {
     width: calc(100% - 36px);
@@ -285,263 +400,7 @@ html[data-theme="dark"] .account-disclosure {
   .prompt-actions .button {
     width: 100%;
   }
-}
-/* ---- Administrator dashboard ---- */
-.admin-stats {
-  margin-bottom: 38px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.admin-stat {
-  padding: 17px 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.admin-stat span {
-  display: block;
-  color: var(--text-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.admin-stat b {
-  display: block;
-  margin: 2px 0 1px;
-  font-family: var(--font-editorial);
-  font-size: 33px;
-  font-weight: 400;
-  line-height: 1.05;
-}
-
-.admin-stat small {
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
-.admin-section {
-  margin-top: 34px;
-}
-
-.admin-section-head {
-  margin-bottom: 12px;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.admin-section-head h2 {
-  margin: 0;
-  font-size: 21px;
-  letter-spacing: -.02em;
-}
-
-.admin-section-head p {
-  margin: 3px 0 0;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.admin-list {
-  border-top: 1px solid var(--line);
-}
-
-.admin-row {
-  padding: 12px 0;
-  display: grid;
-  align-items: center;
-  gap: 14px;
-  border-bottom: 1px solid var(--line);
-}
-
-.admin-user-row {
-  grid-template-columns: 42px minmax(150px, 1.6fr) auto 100px minmax(110px, auto);
-}
-
-.admin-listing-row {
-  grid-template-columns: 64px minmax(150px, 1.6fr) auto auto minmax(180px, auto);
-}
-
-.admin-avatar {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--accent-on);
-  background: var(--accent);
-  font-family: var(--font-editorial);
-  font-size: 19px;
-}
-
-.admin-main {
-  min-width: 0;
-}
-
-.admin-main b,
-.admin-main a {
-  display: block;
-  overflow: hidden;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 800;
-  text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.admin-main a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.admin-main b em {
-  color: var(--text-muted);
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 600;
-}
-
-.admin-main span {
-  display: block;
-  margin-top: 2px;
-  overflow: hidden;
-  color: var(--text-muted);
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.admin-role {
-  padding: 5px 8px;
-  color: var(--text-muted);
-  background: var(--raised);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-}
-
-.admin-role.is-admin {
-  color: var(--success-text);
-  background: var(--success-bg);
-}
-
-.admin-date,
-.admin-price {
-  color: var(--text-muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.admin-price {
-  color: var(--text);
-  font-weight: 700;
-}
-
-.admin-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px 13px;
-}
-
-.admin-actions .text-link {
-  min-height: 34px;
-  color: var(--text);
-  font-size: 11px;
-}
-
-.admin-actions .delete-link {
-  color: var(--accent);
-}
-
-.admin-note {
-  color: var(--text-muted);
-  font-size: 10px;
-}
-
-.admin-thumb {
-  width: 64px;
-  height: 52px;
-  display: block;
-  overflow: hidden;
-  background: var(--raised);
-}
-
-.admin-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.admin-empty {
-  margin: 0;
-  padding: 18px 0;
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.admin-edit-dialog {
-  width: min(570px, calc(100% - 32px));
-  max-height: calc(100vh - 60px);
-  overflow-y: auto;
-}
-
-.admin-edit-dialog .field-label {
-  margin-top: 14px;
-}
-
-.admin-edit-dialog .confirm-actions {
-  margin-top: 20px;
-}
-
-@media (max-width: 880px) {
-  .admin-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-user-row,
-  .admin-listing-row {
-    grid-template-columns: 52px minmax(0, 1fr) auto;
-    gap: 10px 12px;
-  }
-
-  .admin-user-row .admin-date,
-  .admin-listing-row .admin-price {
-    grid-column: 2;
-  }
-
-  .admin-user-row .admin-role,
-  .admin-listing-row .status-pill {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .admin-user-row .admin-actions,
-  .admin-listing-row .admin-actions {
-    grid-column: 2 / -1;
-    justify-content: flex-start;
-  }
-
-  .admin-avatar,
-  .admin-thumb {
-    width: 52px;
-    height: 52px;
-    grid-row: 1 / span 2;
-  }
-}
-
-@media (max-width: 480px) {
-  .admin-section-head {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
-  }
+  .profile-hero-body { flex-direction: column; align-items: flex-start; margin-top: -32px; padding: 0 20px 20px; }
+  .profile-copy h1 { font-size: 28px; }
+  .profile-cards { grid-template-columns: 1fr; }
 }
